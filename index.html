@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Plan de Reactivación · The Skin Club</title>
+<style>
+  :root{
+    --bg:#15101d; --card:#181320; --card2:#1b1426; --raise:#241d31; --line:#2c2438;
+    --ink:#f4eef6; --muted:#9b8fa8; --dim:#6e6480;
+    --coral:#ff6a3d; --pink:#ff5c8a; --red:#ff5a57; --amber:#ffb02e;
+    --green:#2ee6a6; --blue:#4aa8ff; --violet:#a78bfa;
+    --green-bg:rgba(46,230,166,.12); --blue-bg:rgba(74,168,255,.12);
+    --red-bg:rgba(255,90,87,.12); --amber-bg:rgba(255,176,46,.12); --violet-bg:rgba(167,139,250,.12);
+    --grad:linear-gradient(135deg,#ff6a3d,#ff5c8a 60%,#a78bfa);
+    --grad-rec:linear-gradient(135deg,#4aa8ff,#2ee6a6 90%);
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,"Roboto Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+  .num,.v,.pct{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 26px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .rec-text{background:var(--grad-rec);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--coral);margin-bottom:14px}
+  .eyebrow.g{color:var(--green)} .eyebrow.b{color:var(--blue)} .eyebrow.v{color:var(--violet)}
+  .src{font-size:12px;color:var(--dim);margin-top:12px;line-height:1.5}
+  .src b{color:var(--muted)}
+
+  nav{position:sticky;top:0;z-index:60;background:rgba(21,16,29,.82);backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{font-weight:800;letter-spacing:.06em;font-size:15px}
+  .brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .navlinks{display:flex;gap:22px}
+  .navlinks a{font-size:13px;font-weight:600;color:var(--muted)}
+  .navlinks a:hover{color:var(--ink)}
+  @media(max-width:880px){.navlinks{display:none}}
+
+  header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+    background:radial-gradient(900px 420px at 85% -10%, rgba(74,168,255,.14), transparent 60%),radial-gradient(760px 360px at 0% 0%, rgba(255,106,61,.12), transparent 55%)}
+  .hero .wrap{padding:64px 26px 58px;position:relative;z-index:2}
+  .serie{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+  .serie .p1{color:var(--dim)} .serie .arw{color:var(--coral)} .serie .p2{color:var(--green)}
+  .hero h1{font-size:clamp(32px,6vw,58px);font-weight:850;line-height:1.08;letter-spacing:-.02em;max-width:17ch}
+  .hero p.lead{font-size:clamp(17px,2.3vw,20px);color:var(--muted);max-width:60ch;margin-top:20px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;color:var(--ink)}
+  .chip b{color:var(--blue)}
+  .oneliner{margin-top:30px;padding:18px 22px;border-left:3px solid var(--green);background:var(--green-bg);border-radius:0 12px 12px 0;font-size:16.5px;max-width:74ch}
+
+  section{padding:62px 0;border-bottom:1px solid var(--line)}
+  .sec-head{max-width:68ch;margin-bottom:32px}
+  .sec-head h2{font-size:clamp(24px,4vw,36px);font-weight:820;letter-spacing:-.015em}
+  .sec-head p{color:var(--muted);margin-top:12px;font-size:17px}
+
+  .kpigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.kpigrid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.kpigrid{grid-template-columns:1fr}}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .kpi .num{font-size:32px;font-weight:800;line-height:1}
+  .kpi .num.red{color:var(--red)} .kpi .num.green{color:var(--green)} .kpi .num.blue{color:var(--blue)} .kpi .num.amber{color:var(--amber)}
+  .kpi .l{margin-top:9px;font-weight:700;font-size:13.5px}
+  .kpi .d{margin-top:3px;color:var(--muted);font-size:13px}
+  .kpi .flag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin-top:10px}
+  .flag.bad{background:var(--red-bg);color:var(--red)} .flag.good{background:var(--green-bg);color:var(--green)} .flag.ok{background:var(--blue-bg);color:var(--blue)}
+
+  .chdr{display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;padding:0 16px 6px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+  .compare{display:grid;gap:10px}
+  .crow{display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .crow .cm{font-weight:700;font-size:13.5px;color:var(--ink)}
+  .cside .cv{font-family:var(--mono);font-weight:800;font-size:16px;display:block}
+  .cside.bad .cv{color:var(--red)} .cside.good .cv{color:var(--green)} .cside.warn .cv{color:var(--amber)}
+  .cside .cn{color:var(--muted);font-size:12.5px}
+  @media(max-width:640px){.chdr{display:none}.crow{grid-template-columns:1fr;gap:8px}.crow .cm{border-bottom:1px solid var(--line);padding-bottom:7px}}
+
+  .chartbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .chartbox h4{font-size:15.5px;font-weight:750;margin-bottom:3px}
+  .chartbox .sub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .barrow{display:grid;grid-template-columns:120px 1fr auto;align-items:center;gap:12px;margin:12px 0}
+  .barrow .name{font-size:13px;font-weight:600;color:var(--ink)}
+  .track{background:var(--raise);border-radius:7px;height:24px;overflow:hidden}
+  .fill{height:100%;border-radius:7px;display:block}
+  .fill.coral{background:linear-gradient(90deg,#ff8d5a,var(--coral))}
+  .fill.green{background:linear-gradient(90deg,#5ef0c0,var(--green))}
+  .fill.blue{background:linear-gradient(90deg,#7cc0ff,var(--blue))}
+  .fill.violet{background:linear-gradient(90deg,#c3aef9,var(--violet))}
+  .fill.dim{background:#3a3350}
+  .barrow .v{font-size:14px;font-weight:800;white-space:nowrap}
+  .xtag{display:inline-block;font-weight:800;color:#15101d;border-radius:7px;padding:2px 9px;font-size:12.5px;margin-left:6px}
+  .xtag.green{background:var(--green)} .xtag.blue{background:var(--blue)}
+  @media(max-width:560px){.barrow{grid-template-columns:88px 1fr auto;gap:8px}.barrow .v{font-size:12.5px}}
+
+  .palancas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:860px){.palancas{grid-template-columns:1fr}}
+  .palanca{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+  .palanca .k{font-size:11.5px;font-weight:800;letter-spacing:.1em;padding:4px 11px;border-radius:999px;display:inline-block;margin-bottom:13px}
+  .palanca.a .k{background:var(--coral);color:#15101d} .palanca.b .k{background:var(--pink);color:#15101d} .palanca.c .k{background:var(--blue);color:#15101d}
+  .palanca h3{font-size:18.5px;font-weight:780;margin-bottom:8px}
+  .palanca p{font-size:14px;color:var(--muted)}
+  .palanca .why{margin-top:14px;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--raise);border-radius:10px;padding:11px 13px}
+
+  .founders{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+  @media(max-width:640px){.founders{grid-template-columns:1fr}}
+  .founder{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+  .founder .av{width:54px;height:54px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-weight:800;font-size:22px;color:#15101d}
+  .founder:nth-child(1) .av{background:var(--coral)} .founder:nth-child(2) .av{background:var(--pink)} .founder:nth-child(3) .av{background:var(--violet)}
+  .founder h4{font-size:17px} .founder p{font-size:13px;color:var(--muted);margin-top:3px}
+
+  .razones{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:820px){.razones{grid-template-columns:1fr}}
+  .razon{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .razon .rn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--violet-bg);color:var(--violet);font-weight:800;display:grid;place-items:center;font-size:14px}
+  .razon h4{font-size:15px;margin-bottom:2px} .razon p{font-size:13.5px;color:var(--muted)}
+
+  .stories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:860px){.stories{grid-template-columns:1fr}}
+  .story{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .story .top{padding:13px 18px;font-weight:800;font-size:13px;letter-spacing:.04em;color:#15101d;display:flex;align-items:center;gap:9px}
+  .story.s1 .top{background:linear-gradient(135deg,#ff8d5a,var(--coral))}
+  .story.s2 .top{background:linear-gradient(135deg,#ff85ab,var(--pink))}
+  .story.s3 .top{background:linear-gradient(135deg,#7cc0ff,var(--blue))}
+  .story .top .dot{width:8px;height:8px;border-radius:50%;background:#15101d;opacity:.5}
+  .story .body{padding:18px} .story .body h4{font-size:15px;margin-bottom:7px}
+  .story .body p{color:var(--muted);font-size:14px}
+  .story .body .q{margin-top:11px;font-style:italic;color:var(--ink);border-left:2px solid var(--line);padding-left:11px;font-size:13.5px}
+
+  .reward{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.reward{grid-template-columns:1fr}}
+  .reward .box{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:17px}
+  .reward .box .t{font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px}
+  .reward .via-hist .t{color:var(--coral)} .reward .via-post .t{color:var(--blue)}
+  .reward .box p{font-size:13.8px;color:var(--muted)}
+
+  .funnel{display:flex;flex-wrap:wrap;align-items:stretch;gap:9px;margin-top:8px}
+  .fstep{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center}
+  .fstep .i{font-size:20px} .fstep .ft{font-weight:700;font-size:13.8px;margin-top:5px} .fstep .fs{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .farrow{align-self:center;color:var(--blue);font-weight:800;font-size:20px}
+  @media(max-width:860px){.farrow{transform:rotate(90deg)}}
+
+  .costs{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:8px}
+  @media(max-width:700px){.costs{grid-template-columns:1fr}}
+  .cost{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .cost .amt{font-family:var(--mono);font-weight:800;font-size:27px;color:var(--blue)}
+  .cost .amt.perm{color:var(--green);font-size:20px}
+  .cost .cl{font-weight:700;font-size:13.5px;margin-top:5px} .cost .cd{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .budget{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media(max-width:860px){.budget{grid-template-columns:1fr}}
+  .formula{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .formula .eq{font-family:var(--mono);font-weight:700;font-size:16px;background:var(--raise);border-radius:10px;padding:13px 15px;margin:13px 0;text-align:center;color:var(--ink)}
+  .formula ul{list-style:none;margin-top:8px}
+  .formula li{padding:8px 0;border-top:1px solid var(--line);font-size:13.8px;color:var(--muted)}
+  .formula li b{color:var(--ink)}
+  .note-hl{background:var(--amber-bg);border:1px solid rgba(255,176,46,.25);border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--ink)}
+
+  /* fases */
+  .phase{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:14px}
+  .phead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .pbadge{font-weight:800;font-size:12px;letter-spacing:.05em;color:#15101d;padding:5px 11px;border-radius:8px}
+  .phase.p0 .pbadge{background:var(--dim);color:var(--ink)} .phase.p1 .pbadge{background:var(--coral)}
+  .phase.p2 .pbadge{background:var(--pink)} .phase.p3 .pbadge{background:var(--blue)} .phase.p4 .pbadge{background:var(--green)}
+  .pday{font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:700}
+  .plev{font-size:12px;color:var(--dim);margin-left:auto}
+  .phase h3{font-size:20px;font-weight:780}
+  .pgoal{color:var(--muted);font-size:14.5px;margin:4px 0 14px}
+  .pcols{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+  @media(max-width:720px){.pcols{grid-template-columns:1fr}}
+  .pacts{list-style:none} .pacts li{font-size:14px;padding:5px 0 5px 22px;position:relative;color:var(--ink)}
+  .pacts li::before{content:"→";position:absolute;left:0;color:var(--blue);font-weight:800}
+  .pacts li b{color:#fff}
+  .miniblk .mt{font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+  .miniblk ul{list-style:none;margin-bottom:13px}
+  .miniblk li{font-size:13px;color:var(--muted);padding:3px 0 3px 15px;position:relative}
+  .miniblk li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--green)}
+  .dep{margin-top:12px;font-size:13px;background:var(--red-bg);border:1px solid rgba(255,90,87,.22);border-radius:10px;padding:10px 13px;color:var(--ink)}
+  .dep b{color:var(--red)}
+  .dep.blue{background:var(--blue-bg);border-color:rgba(74,168,255,.22)} .dep.blue b{color:var(--blue)}
+
+  /* gantt */
+  .gantt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;overflow-x:auto}
+  .gg{min-width:640px}
+  .ghead,.grow{display:grid;grid-template-columns:140px repeat(9,1fr);align-items:center}
+  .ghead span{font-size:11px;color:var(--dim);text-align:center;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .ghead span:first-child{text-align:left}
+  .grow{margin-top:11px} .grow .gl{font-weight:700;font-size:13px}
+  .gbar{height:20px;border-radius:6px;grid-column:var(--c);margin:0 3px;display:flex;align-items:center;justify-content:center;color:#15101d;font-size:10.5px;font-weight:800}
+  .gbar.p0{background:var(--dim);color:var(--ink)} .gbar.p1{background:var(--coral)} .gbar.p2{background:var(--pink)} .gbar.p3{background:var(--blue)} .gbar.p4{background:var(--green)}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+  thead th{background:var(--card2);text-align:left;padding:12px 14px;font-weight:750;font-size:12.5px;color:var(--ink);border-bottom:1px solid var(--line)}
+  tbody td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--muted)}
+  tbody td:first-child{color:var(--ink);font-weight:600}
+  .tblwrap{overflow-x:auto}
+  .up{color:var(--green);font-weight:700} .basev{color:var(--red);font-weight:700;font-family:var(--mono)}
+  .pill{font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px}
+  .pill.a{background:var(--red-bg);color:var(--coral)} .pill.b{background:rgba(255,92,138,.14);color:var(--pink)} .pill.c{background:var(--blue-bg);color:var(--blue)}
+
+  .risk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:11px;display:grid;grid-template-columns:1fr 1.25fr;gap:14px}
+  @media(max-width:720px){.risk{grid-template-columns:1fr}}
+  .risk.madre{border-color:rgba(255,90,87,.35);background:linear-gradient(180deg,var(--card),rgba(255,90,87,.06))}
+  .risk .rt{font-weight:700;font-size:14.5px} .risk .mit{font-size:13.8px;color:var(--muted)} .risk .mit b{color:var(--ink)}
+  .risk .rflag{display:inline-block;font-size:10.5px;font-weight:800;color:#15101d;background:var(--red);border-radius:6px;padding:2px 7px;margin-left:7px}
+
+  .close{background:radial-gradient(700px 300px at 80% 0%, rgba(46,230,166,.16), transparent 60%),var(--card2);border-bottom:none}
+  .close h2{font-size:clamp(24px,4vw,36px)} .close p{color:var(--muted);font-size:17px;max-width:62ch;margin-top:12px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .step .sn{font-weight:800;font-size:19px} .step.a .sn{color:var(--coral)} .step.b .sn{color:var(--pink)} .step.c .sn{color:var(--green)}
+  .step .st{font-size:14px;color:var(--muted);margin-top:6px}
+
+  .sources ul{list-style:none;margin-top:8px}
+  .sources li{padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)} .sources li b{color:var(--ink)}
+  footer{background:#100c17;color:var(--dim);text-align:center;padding:24px;font-size:12.5px}
+  footer b{color:var(--muted)}
+  @media print{nav{position:static}body{background:#fff;color:#111}.hero,section{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">THE <b>SKIN</b> CLUB</div>
+    <div class="navlinks">
+      <a href="#comparativa">Avance</a><a href="#palancas">Estrategia</a><a href="#historias">Historias</a>
+      <a href="#marian">Marian</a><a href="#pauta">Pauta</a><a href="#fases">Fases</a><a href="#kpis">KPIs</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="serie"><span class="p1">Parte 1 · Diagnóstico</span> <span class="arw">→</span> <span class="p1">Parte 2 · Ejecución</span> <span class="arw">→</span> <span class="p2">Parte 3 · Estrategia</span></div>
+    <h1>Ya salimos de la <span class="grad-text">cuenta quemada</span>. Ahora rompemos el <span class="rec-text">nuevo techo</span>.</h1>
+    <p class="lead">Un mes de reels constantes de los fundadores reactivó el algoritmo y sacó la cuenta del estado quemado. Lo que faltó fueron las historias, y por eso el alcance sigue topado dentro de los propios seguidores. Ese techo no se rompe con una sola palanca: se rompe combinando esfuerzos — reels, historias, Marian y pauta, de forma progresiva.</p>
+    <div class="meta">
+      <span class="chip">Arranca <b>1 de agosto 2026</b></span>
+      <span class="chip">Lo prepara <b>Consultora DV</b></span>
+      <span class="chip">Ventana <b>27 jul – 30 sep</b></span>
+    </div>
+    <div class="oneliner">
+      <b>El mensaje clave:</b> la Parte 2 nos sacó de la cuenta quemada. Hoy estamos en un techo nuevo que no se rompe hasta combinar esfuerzos. La Parte 3 es esa jugada combinada: reels + historias + Marian + pauta, en orden y de forma progresiva.
+    </div>
+  </div>
+</header>
+
+<!-- COMPARATIVA -->
+<section id="comparativa">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow g">El resultado de la Parte 2</div>
+      <h2>De cuenta quemada a cuenta con pulso</h2>
+      <p>En un mes de ejecución (reels constantes de los fundadores) reactivamos el algoritmo y salimos del estado quemado del diagnóstico. Esto es lo que ya cambió — y lo que todavía nos falta romper.</p>
+    </div>
+    <div class="chdr"><span>Métrica</span><span>Cuenta quemada · Parte 1</span><span>Hoy · en vivo</span></div>
+    <div class="compare">
+      <div class="crow"><span class="cm">Engagement</span><div class="cside bad"><span class="cv">0.08%</span><span class="cn">junio, casi muerto</span></div><div class="cside good"><span class="cv">10–13%</span><span class="cn">por reel · ✓ recuperado</span></div></div>
+      <div class="crow"><span class="cm">Interacción por post</span><div class="cside bad"><span class="cv">❤ 2</span><span class="cn">56.8% de posts sin un solo comentario</span></div><div class="cside good"><span class="cv">❤ 44</span><span class="cn">comentarios 1–18 · ✓ vivo</span></div></div>
+      <div class="crow"><span class="cm">Pauta</span><div class="cside bad"><span class="cv">0.49x</span><span class="cn">ROAS, quemando dinero</span></div><div class="cside good"><span class="cv">Pausada</span><span class="cn">dejó de sangrar · ✓ decisión correcta</span></div></div>
+      <div class="crow"><span class="cm">Alcance a gente nueva</span><div class="cside bad"><span class="cv">−99.5%</span><span class="cn">distribución colapsada (13,181 → 66)</span></div><div class="cside warn"><span class="cv">92%</span><span class="cn">del alcance aún son propios seguidores · ⚠ el nuevo techo</span></div></div>
+    </div>
+
+    <div class="note-hl" style="margin-top:20px">
+      <b>¿Por qué pausar la pauta fue lo correcto?</b> Estaba en 0.49x — perdía 51 centavos por cada peso, y encima mandaba tráfico a una web que tira el 86% en el pago. Apagarla frenó la sangría y liberó el foco hacia el contenido orgánico, que fue justo lo que revivió la cuenta. Pagar tráfico a un funnel roto nunca la habría sacado del hoyo. La pauta regresa — pero progresiva y sobre un funnel ya reparado.
+    </div>
+    <div class="oneliner" style="margin-top:18px">
+      <b>El nuevo techo:</b> la interacción ya revivió, pero el alcance sigue rebotando dentro de los mismos 3,105 seguidores. Ese techo solo se rompe combinando las cuatro palancas — reels + historias + Marian + pauta progresiva. Esa es la Parte 3.
+    </div>
+    <p class="src"><b>Fuente:</b> valores de cuenta quemada del Diagnóstico (Parte 1, mayo–jun 2026); valores de hoy vía Meta Graph API, 15-jul-2026.</p>
+  </div>
+</section>
+
+<!-- PARTIDA -->
+<section id="partida">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow b">Dónde estamos parados hoy</div>
+      <h2>El pendiente que sigue abierto</h2>
+      <p>Con datos que saqué de la cuenta esta semana. El contenido ya reacciona, pero hay dos frentes por resolver: el alcance topado y, sobre todo, lo que pasa después del clic.</p>
+    </div>
+
+    <div class="kpigrid" style="margin-bottom:14px">
+      <div class="kpi"><div class="num red">86%</div><div class="l">Abandono en checkout</div><div class="d">De cada 100 que empiezan a pagar, 86 se van.</div><span class="flag bad">aquí se cae el dinero</span></div>
+      <div class="kpi"><div class="num red">0.49x</div><div class="l">ROAS histórico</div><div class="d">Por cada peso invertido regresaban 49 centavos.</div><span class="flag bad">se perdía dinero</span></div>
+      <div class="kpi"><div class="num blue">3.6–4.2%</div><div class="l">CTR de anuncios</div><div class="d">La gente sí hace clic (lo normal es 1–2%).</div><span class="flag ok">el anuncio funciona</span></div>
+    </div>
+    <div class="kpigrid">
+      <div class="kpi"><div class="num">2,855</div><div class="l">Alcance orgánico (30d)</div><div class="d">Casi todos son sus propios 3,105 seguidores.</div><span class="flag bad">techo de alcance</span></div>
+      <div class="kpi"><div class="num green">10–13%</div><div class="l">Engagement de reels</div><div class="d">Muy sano; lo normal es 3–6%.</div><span class="flag good">contenido resuelto</span></div>
+      <div class="kpi"><div class="num green">$0</div><div class="l">Gasto en Ads (30d)</div><div class="d">La pauta está apagada.</div><span class="flag good">arrancamos limpios</span></div>
+    </div>
+    <p class="src"><b>Fuente:</b> cuenta de anuncios y perfil @theskinclubmx vía Meta Graph API, 15-jul-2026 · funnel y checkout: Diagnóstico de cuenta (Parte 1, mayo 2026).</p>
+
+    <div class="note-hl" style="margin-top:24px">
+      <b>El cuello de botella caro:</b> hoy 86 de cada 100 personas que empiezan a pagar en la web abandonan antes de terminar. Los anuncios funcionan (el CTR de 3.6–4.2% lo confirma); lo que falla es lo que pasa después del clic. Arreglar el checkout es la condición #1 antes de volver a pautar.
+    </div>
+  </div>
+</section>
+
+<!-- PALANCAS -->
+<section id="palancas">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">La estrategia · esfuerzo combinado</div><h2>El techo se rompe combinando palancas</h2><p>Los reels ya están activos y son la base. Encima montamos tres palancas más que se empujan entre sí: historias, Marian y pauta. Una secuencia, cada una deja listo el terreno para la siguiente.</p></div>
+    <div class="palancas">
+      <div class="palanca a"><span class="k">PALANCA A</span><h3>Historias con la cara de los fundadores</h3><p>Diego, Kaori y Nat dando la cara en las historias diarias de la cuenta de Skin Club. Humaniza la marca y le da de comer al algoritmo.</p><div class="why">3–5 historias diarias en @theskinclubmx. Sostiene todo lo demás.</div></div>
+      <div class="palanca b"><span class="k">PALANCA B</span><h3>Colaboración con Marian López</h3><p>Marian (1.3M en TikTok · 381K en IG) presta su comunidad con una mecánica de doble recompensa. La colab orgánica queda fija y tenemos derecho a pautar su video.</p><div class="why">El puente para romper el techo de alcance de un golpe.</div></div>
+      <div class="palanca c"><span class="k">PALANCA C</span><h3>Pauta Meta Ads (rescate)</h3><p>Volvemos a prender la pauta sobre un funnel reparado y una audiencia caliente. $500/día escalable, optimizando por Add to Cart.</p><div class="why">Se enciende según cómo responda el contenido. Nunca sobre checkout roto.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIAS -->
+<section id="historias">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow v">Palanca A · no se negocia</div><h2>Skin Club con cara: Diego, Kaori y Nat</h2><p>Los tres suben historias diarias en la cuenta de la marca. Con los números reales, esta es la pieza que más falta y la que más barato multiplica todo lo demás.</p></div>
+    <div class="founders">
+      <div class="founder"><div class="av">D</div><h4>Diego</h4><p>Fundador · rostro en historias</p></div>
+      <div class="founder"><div class="av">K</div><h4>Kaori</h4><p>Fundadora · rostro en historias</p></div>
+      <div class="founder"><div class="av">N</div><h4>Nat</h4><p>Fundadora · rostro en historias</p></div>
+    </div>
+    <div class="razones">
+      <div class="razon"><div class="rn">1</div><div><h4>Le hablan todos los días a la audiencia caliente</h4><p>Los reels buscan gente nueva; las historias sostienen a los 3,105 que ya siguen. Un seguidor que no vuelve a verte en 48 horas, se enfría y se pierde.</p></div></div>
+      <div class="razon"><div class="rn">2</div><div><h4>Son la señal que más premia el algoritmo</h4><p>Instagram mide tiempo de sesión, respuestas a stickers y DMs. Historias diarias con interacción empujan los reels hacia gente que aún no te sigue.</p></div></div>
+      <div class="razon"><div class="rn">3</div><div><h4>El DM que sale de una historia es la señal más fuerte</h4><p>Cada mensaje le enseña al algoritmo a mostrar la cuenta a gente parecida. Ganas cliente y alcance en el mismo movimiento.</p></div></div>
+      <div class="razon"><div class="rn">4</div><div><h4>Le ponen cara humana a la marca</h4><p>El skincare se compra por confianza. Ver a Diego, Kaori y Nat crea una cercanía que ninguna foto de producto logra sola.</p></div></div>
+      <div class="razon"><div class="rn">5</div><div><h4>Hay 447 visitas a perfil sin aprovechar</h4><p>En 30 días entraron 447 personas y solo 186 interactuaron. Esa gente está mirando; las historias la vuelven DM, venta y comunidad.</p></div></div>
+      <div class="razon"><div class="rn">6</div><div><h4>Le bajan el costo a la pauta que viene</h4><p>Una cuenta orgánicamente viva abarata el tráfico pagado. Las historias diarias hacen rendir el doble a la Palanca C.</p></div></div>
+    </div>
+    <div class="oneliner" style="margin-top:22px"><b>Regla fija del proyecto:</b> mínimo 3–5 historias al día en la cuenta de Skin Club, con la cara de los fundadores. Valor, detrás de cámara e interacción con sticker. Sin esto, la pauta y Marian rinden la mitad.</div>
+    <p class="src"><b>Respaldo:</b> alcance 2,855 ≈ 92% de 3,105 seguidores; 447 visitas a perfil y 186 cuentas activadas en 30 días (Meta Graph API, 15-jul-2026). El peso de las historias en la señal del algoritmo está documentado en las guías de Meta Ads 2026.</p>
+  </div>
+</section>
+
+<!-- MARIAN -->
+<section id="marian">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Palanca B · el apalancamiento</div><h2>La colaboración con Marian López</h2><p>Colaboración orgánica en su cuenta, con un código promocional para medir a su audiencia y derecho a pautar el video. Meta: convertir su pico de atención en DMs capturados, ventas con código y seguidores nuevos.</p></div>
+
+    <div class="chartbox" style="margin-bottom:22px">
+      <h4>El tamaño del apalancamiento</h4>
+      <div class="sub">Seguidores de Instagram — The Skin Club vs. Marian López</div>
+      <div class="barrow"><span class="name">The Skin Club</span><div class="track"><span class="fill dim" style="width:2%"></span></div><span class="v" style="color:var(--dim)">3,105</span></div>
+      <div class="barrow"><span class="name">Marian López</span><div class="track"><span class="fill blue" style="width:100%"></span></div><span class="v" style="color:var(--blue)">381,000 <span class="xtag blue">123×</span></span></div>
+      <div class="src"><b>Fuente:</b> @theskinclubmx (Meta Graph API, 15-jul-2026); Marian López del brief de creadora (TikTok 1.3M · 8.9M likes · Instagram 381K).</div>
+    </div>
+
+    <div class="eyebrow">La secuencia de 3 historias</div>
+    <div class="stories">
+      <div class="story s1"><div class="top"><span class="dot"></span> HISTORIA 1 · El gancho</div><div class="body"><h4>Pausa + captura de pantalla</h4><p>Marian pide pausar y sacar captura exacta. Esa dinámica dispara el porcentaje de gente que ve sus historias y activa la interacción.</p><div class="q">"Pausa aquí y sácale captura exacta… la vas a necesitar."</div></div></div>
+      <div class="story s2"><div class="top"><span class="dot"></span> HISTORIA 2 · La acción</div><div class="body"><h4>Manda el DM con la palabra PREMIO</h4><p>Si sacaste la captura, mándasela a Skin Club (apunta al botón) con la palabra <b>PREMIO</b>. Le regalan un mini producto gratis con su pedido. Y deja intriga hacia la 3.</p><div class="q">"…y todavía hay algo más para ustedes que siempre están conmigo. Les cuento en la que sigue ➡️"</div></div></div>
+      <div class="story s3"><div class="top"><span class="dot"></span> HISTORIA 3 · El cierre</div><div class="body"><h4>El código de descuento</h4><p>Revela el código ("este es inmortal, úsenlo para que les salga más barato"). Cierra con lenguaje de la marca: sin aroma, clean beauty.</p><div class="q">"Este código es para ustedes. Pruébenlos y me cuentan cómo les fue. Chao 💙"</div></div></div>
+    </div>
+
+    <div class="reward">
+      <div class="box via-hist"><div class="t">Quien llega por las historias</div><p><b>Doble recompensa:</b> el regalo (mini producto gratis con su pedido) por la dinámica de captura, más el código de descuento. Con la urgencia de las 24 horas de vida de la historia empujando a actuar hoy.</p></div>
+      <div class="box via-post"><div class="t">Quien llega por el post fijado</div><p><b>Código de descuento</b> (arranca en ~10%) fijado en el perfil de Marian. Sirve además para <b>medir en Shopify</b> cuántas ventas trajo ella — es la base para decidir la pauta.</p></div>
+    </div>
+
+    <div style="margin-top:30px">
+      <div class="eyebrow b">El funnel de la dinámica</div>
+      <div class="funnel">
+        <div class="fstep"><div class="i">📲</div><div class="ft">Historia de Marian</div><div class="fs">Dinámica de captura</div></div>
+        <div class="farrow">→</div>
+        <div class="fstep"><div class="i">💬</div><div class="ft">DM a @theskinclubmx</div><div class="fs">con la palabra "PREMIO"</div></div>
+        <div class="farrow">→</div>
+        <div class="fstep"><div class="i">🤖</div><div class="ft">Automatización de DM</div><div class="fs">responde 24/7, entrega regalo + código</div></div>
+        <div class="farrow">→</div>
+        <div class="fstep"><div class="i">🛒</div><div class="ft">theskinclub.mx</div><div class="fs">compra + lead capturado</div></div>
+      </div>
+      <p style="font-size:13.8px;color:var(--muted);margin-top:11px">Cada DM "PREMIO" se guarda como <b style="color:var(--ink)">lead</b> para retargeting. La audiencia pagada de la Palanca C se alimenta de aquí.</p>
+    </div>
+
+    <div style="margin-top:32px">
+      <div class="eyebrow">La inversión en Marian, con números</div>
+      <div class="costs">
+        <div class="cost"><div class="amt">$5,500</div><div class="cl">Colaboración + mes 1 de pauta</div><div class="cd">Post fijado, secuencia de 3 historias y derecho a pautar el video durante el primer mes.</div></div>
+        <div class="cost"><div class="amt">+$800<span style="font-size:14px;color:var(--muted)">/mes</span></div><div class="cl">Cada mes extra de pauta</div><div class="cd">Bono por seguir usando el mismo video en anuncios un mes más. Para agosto–septiembre: un mes extra = $800.</div></div>
+        <div class="cost"><div class="amt perm">Permanente</div><div class="cl">Colab orgánica en redes</div><div class="cd">El post y la colaboración en redes quedan fijos de forma orgánica, sin costo recurrente.</div></div>
+      </div>
+      <p class="src"><b>Total de Marian para los 2 meses: $6,300 MXN</b> ($5,500 + $800 del mes extra). Aparte del gasto de medios en Meta (los $500/día que se le pagan a la plataforma). <b>Fuente:</b> términos acordados con la creadora.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAUTA -->
+<section id="pauta">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow b">Palanca C · la pauta</div><h2>Por qué arrancamos en $500/día (y no en más)</h2><p>El número tiene sustento: sale de la fórmula estándar de la industria y de lo que enseñan los referentes de la pauta en español. Y el momento de encenderla lo deciden los datos de Marian.</p></div>
+    <div class="budget">
+      <div class="formula">
+        <div class="eyebrow b">Fórmula de la fase de aprendizaje</div>
+        <div class="eq">Presupuesto/día = (CPA × 50) ÷ 7</div>
+        <ul>
+          <li>Optimizar por <b>compra</b> pediría ≈ <b>$5,300/día</b>. Hoy no es viable.</li>
+          <li>Por eso optimizamos primero por <b>Add to Cart</b> (CPA ~$250): base realista.</li>
+          <li><b>Felipe Vergara:</b> su "estructura consolidada" (frío + retargeting en un solo CBO) está pensada para controlar el presupuesto con montos chicos.</li>
+          <li><b>Benchmark ecommerce 2026:</b> piso práctico de $10–15 USD por día por conjunto.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="chartbox" style="margin-bottom:16px">
+          <h4>Dónde cae nuestro arranque</h4>
+          <div class="sub">Presupuesto diario por conjunto de anuncios (USD)</div>
+          <div class="barrow"><span class="name">Piso industria</span><div class="track"><span class="fill dim" style="width:12%"></span></div><span class="v" style="color:var(--dim)">$10–15</span></div>
+          <div class="barrow"><span class="name">Nuestro arranque</span><div class="track"><span class="fill blue" style="width:27%"></span></div><span class="v" style="color:var(--blue)">~$27</span></div>
+          <div class="barrow"><span class="name">Óptimo por compra</span><div class="track"><span class="fill violet" style="width:100%"></span></div><span class="v" style="color:var(--violet)">$100+</span></div>
+          <div class="src">$500 MXN/día ≈ $27 USD. Arriba del piso y alcanza para 2 conjuntos en estructura consolidada.</div>
+        </div>
+        <div class="note-hl">El cuello de botella real no es el presupuesto: es el checkout. Meterle $1,000–2,000/día a un funnel que pierde 86% en el último paso es quemarlo al doble de velocidad.</div>
+        <p style="margin-top:13px;font-size:14px;color:var(--muted)"><b style="color:var(--ink)">El camino:</b> arrancar en $500/día por ATC → escalar <b style="color:var(--ink)">+15–20% cada 3 días</b> sobre ganadoras → migrar a Purchase con ~50 compras/semana.</p>
+      </div>
+    </div>
+    <p class="src"><b>Fuentes:</b> Felipe Vergara (estructura consolidada, fase de aprendizaje) · Roiting y AdsVentas (benchmarks ecommerce 2026) · Pigeon Digital y Ryze (regla de 50 conversiones/semana, presupuesto mínimo 2026).</p>
+  </div>
+</section>
+
+<!-- FASES -->
+<section id="fases">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow g">El plan por fases</div><h2>Cinco fases, del 27 de julio al 30 de septiembre</h2><p>Primero reparamos el piso, luego calentamos la casa. El 1 de agosto abrimos con Marian. Pagar por tráfico es el último paso, y se decide con datos en la mano.</p></div>
+
+    <div class="phase p0">
+      <div class="phead"><span class="pbadge">FASE 0</span><span class="pday">27–31 jul</span><span class="plev">Construcción</span></div>
+      <h3>Preparación y reparación del funnel</h3>
+      <p class="pgoal">Llegar al 1 de agosto con checkout que funcione, automatización de DM viva, código y regalo en Shopify, contrato con Marian y los fundadores listos. Nada de lo demás arranca sin esto.</p>
+      <div class="pcols">
+        <ul class="pacts">
+          <li><b>Reparar el checkout (lo primero de todo):</b> revisar Initiate Checkout → Purchase y probar una compra completa en compu y celular.</li>
+          <li>Mandar los anuncios a <b>páginas de producto</b>, no a la colección genérica.</li>
+          <li>Montar la <b>automatización de DM</b> con disparador "PREMIO", respuesta 24/7 y captura de lead.</li>
+          <li>Crear en Shopify el <b>código de Marian</b> (~10%, que además mide ventas) y el <b>regalo</b> (mini producto / travel kit).</li>
+          <li><b>Contrato y guion</b> con Marian, con derecho de pauta del video.</li>
+          <li><b>Brief y calendario</b> de historias para Diego, Kaori y Nat + capacitación + banco de 20 ideas.</li>
+        </ul>
+        <div class="miniblk">
+          <div class="mt">Criterios de salida</div>
+          <ul><li>3 compras de prueba completas de punta a punta</li><li>El DM responde "PREMIO" en menos de 10 seg</li><li>Código activo y midiendo ventas</li><li>Contrato de Marian firmado con fecha</li><li>Calendario aceptado por los 3</li></ul>
+          <div class="mt">Responsables</div><ul><li>Consultora DV · Equipo Shopify · Fundadores · Marian</li></ul>
+        </div>
+      </div>
+      <div class="dep"><b>Dependencia madre:</b> esta fase es el prerequisito de todas. Si el checkout no queda el 31-jul, se recorre todo el plan. No se lanza a medias.</div>
+    </div>
+
+    <div class="phase p1">
+      <div class="phead"><span class="pbadge">FASE 1</span><span class="pday">1 ago</span><span class="plev">Palanca A + B</span></div>
+      <h3>Lanzamiento: Marian + orgánico</h3>
+      <p class="pgoal">El 1 de agosto sale el video y la estrategia de historias de Marian con su código, y arrancan las historias diarias de los fundadores. Convertir su pico de atención en DMs, ventas con código y seguidores nuevos.</p>
+      <div class="pcols">
+        <ul class="pacts">
+          <li><b>Post fijado</b> en el perfil de Marian con el código (~10%, midiendo ventas).</li>
+          <li><b>Secuencia de 3 historias</b> con la mecánica exacta (captura → DM "PREMIO" → código), viva solo 24h.</li>
+          <li><b>Doble recompensa con urgencia</b> para quien llega por historias.</li>
+          <li><b>Arranque de historias diarias</b> de Diego, Kaori y Nat en la cuenta de Skin Club.</li>
+          <li><b>Guardia de DM en vivo</b> las primeras 24–48h: cero "PREMIO" sin respuesta.</li>
+          <li>El contenido orgánico (reels) sigue sin pausa.</li>
+        </ul>
+        <div class="miniblk">
+          <div class="mt">Criterios de éxito</div>
+          <ul><li>Volumen de DMs "PREMIO" capturados como leads</li><li>Pedidos con código de Marian en Shopify</li><li>Salto de seguidores sobre la base de 3,105</li><li>Cero DMs sin respuesta en las primeras 24h</li></ul>
+          <div class="mt">Responsables</div><ul><li>Marian · Consultora DV · Fundadores · Equipo Shopify</li></ul>
+        </div>
+      </div>
+      <div class="dep"><b>Si el checkout no está probado, esto se pospone:</b> mandar 381K de audiencia a un funnel que pierde 86% desperdicia la bala más cara del proyecto.</div>
+    </div>
+
+    <div class="phase p2">
+      <div class="phead"><span class="pbadge">FASE 2</span><span class="pday">1–~14 ago</span><span class="plev">Evaluación</span></div>
+      <h3>Medir a la audiencia de Marian</h3>
+      <p class="pgoal">Antes de pagar por amplificar, leemos cómo se comportó su público con el contenido orgánico. Esos datos deciden cuándo y cuánto pautar.</p>
+      <div class="pcols">
+        <ul class="pacts">
+          <li>Medir <b>usos del código</b> de Marian en Shopify (ventas atribuidas).</li>
+          <li>Contar <b>DMs "PREMIO"</b>, leads capturados y seguidores ganados.</li>
+          <li>Leer el <b>lift orgánico</b>: alcance a no-seguidores, guardados, visitas a perfil.</li>
+          <li><b>Decidir el timing de la pauta:</b> darle unos días al orgánico o pautar en paralelo, según qué tan fuerte respondió.</li>
+        </ul>
+        <div class="miniblk">
+          <div class="mt">Qué buscamos</div>
+          <ul><li>Señal clara de que su audiencia convierte</li><li>Volumen de leads suficiente para retargeting</li><li>Checkout aguantando el tráfico real</li></ul>
+          <div class="mt">Responsables</div><ul><li>Consultora DV (medición y decisión)</li></ul>
+        </div>
+      </div>
+      <div class="dep blue"><b>Puerta de decisión:</b> aquí definimos si la pauta arranca en paralelo al lanzamiento o espera unos días. El dato manda, no el calendario.</div>
+    </div>
+
+    <div class="phase p3">
+      <div class="phead"><span class="pbadge">FASE 3</span><span class="pday">según datos · ago</span><span class="plev">Palanca A+B+C</span></div>
+      <h3>Activación de pauta Meta Ads</h3>
+      <p class="pgoal">Prender Meta Ads sobre un funnel reparado y una audiencia ya caliente, con estructura consolidada y optimización por Add to Cart, más el boost del video de Marian.</p>
+      <div class="pcols">
+        <ul class="pacts">
+          <li><b>Campaña CBO consolidada</b> (frío + retargeting) arrancando en <b>$500/día</b>.</li>
+          <li>Optimización por <b>Add to Cart</b> (la migración a Purchase llega en Fase 4).</li>
+          <li>Destinos: <b>páginas de producto</b> (sueros 2x1, kits por tipo de piel).</li>
+          <li><b>Boost del video de Marian</b> con el derecho de pauta del mes 1.</li>
+          <li>Retargeting con los <b>leads del DM "PREMIO"</b> + engagers + visitantes.</li>
+          <li>Las historias de los fundadores siguen: abaratan la pauta.</li>
+        </ul>
+        <div class="miniblk">
+          <div class="mt">Criterios de éxito</div>
+          <ul><li>CTR sosteniendo la banda de 3.6–4.2%</li><li>Abandono de checkout debajo del 86% con tráfico pagado</li><li>ROAS arriba del 0.54x histórico, rumbo a breakeven</li><li>Volumen de ATC suficiente para el aprendizaje</li></ul>
+          <div class="mt">Responsables</div><ul><li>Consultora DV · Fundadores · Equipo Shopify</li></ul>
+        </div>
+      </div>
+      <div class="dep">Checkout probado en Fase 0 <b>y</b> confirmado con el tráfico de Marian. Sin las dos validaciones, el presupuesto no se enciende.</div>
+    </div>
+
+    <div class="phase p4">
+      <div class="phead"><span class="pbadge">FASE 4</span><span class="pday">1–30 sep</span><span class="plev">Escala</span></div>
+      <h3>Escalamiento y optimización</h3>
+      <p class="pgoal">Escalar lo que demostró funcionar, migrar a Purchase cuando la señal lo permita y dejar el motor orgánico + pagado como operación permanente.</p>
+      <div class="pcols">
+        <ul class="pacts">
+          <li><b>Escalar +15–20% cada 3 días</b>, solo sobre las campañas ganadoras.</li>
+          <li><b>Migrar de ATC a Purchase</b> al llegar a ~50 compras por semana.</li>
+          <li><b>Regla de corte:</b> lo que no acompañe el ROAS se apaga; el presupuesto fluye a lo que gana.</li>
+          <li>Renovar creativos cada quince días + segunda ola del video de Marian (mes extra a $800).</li>
+          <li><b>Evaluar la colab</b> con atribución: renovar, nueva dinámica u otro perfil.</li>
+          <li>Trabajar la base de leads "PREMIO" con oferta de kits para subir el ticket hacia el envío gratis de $899.</li>
+        </ul>
+        <div class="miniblk">
+          <div class="mt">Criterios de éxito</div>
+          <ul><li>~50 compras/semana → migración a Purchase</li><li>ROAS en zona rentable sostenida</li><li>Presupuesto escalado sin perder eficiencia</li><li>Alcance ya fuera de la base propia de forma permanente</li></ul>
+          <div class="mt">Responsables</div><ul><li>Consultora DV · Fundadores · Marian · Equipo Shopify</li></ul>
+        </div>
+      </div>
+      <div class="dep">Fase 3 con datos limpios (mínimo 2 semanas). Si no se llega a ~50 compras/semana en septiembre, se mantiene ATC y se escala más despacio.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GANTT -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow b">Vista de calendario</div><h2>Las fases en el tiempo</h2><p>Cómo se encadenan de finales de julio al cierre de septiembre. La pauta arranca según la puerta de decisión de la Fase 2.</p></div>
+    <div class="gantt"><div class="gg">
+      <div class="ghead"><span>Fase</span><span>27-31 jul</span><span>Sem 1 ago</span><span>Sem 2 ago</span><span>Sem 3 ago</span><span>Sem 4 ago</span><span>Sem 1 sep</span><span>Sem 2 sep</span><span>Sem 3 sep</span><span>Sem 4 sep</span></div>
+      <div class="grow"><span class="gl">0 · Preparación</span><span class="gbar p0" style="--c:2 / 3">27-31 jul</span></div>
+      <div class="grow"><span class="gl">1 · Lanzamiento</span><span class="gbar p1" style="--c:3 / 4">1 ago</span></div>
+      <div class="grow"><span class="gl">2 · Evaluación</span><span class="gbar p2" style="--c:3 / 5">1-14 ago</span></div>
+      <div class="grow"><span class="gl">3 · Pauta</span><span class="gbar p3" style="--c:4 / 7">según datos</span></div>
+      <div class="grow"><span class="gl">4 · Escalamiento</span><span class="gbar p4" style="--c:7 / 11">1-30 sep</span></div>
+    </div></div>
+    <p class="src"><b>Nota:</b> el derecho de pauta sobre el video de Marian corre 1 mes desde su publicación (~1-ago) y se extiende un mes más con el bono de $800, por lo que el boost puede vivir hasta finales de septiembre.</p>
+  </div>
+</section>
+
+<!-- KPIs -->
+<section id="kpis">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow g">Cómo medimos el éxito</div><h2>KPIs del proyecto</h2><p>De dónde partimos hoy y hacia dónde empujamos cada número.</p></div>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Qué medimos</th><th>Hoy (jul 2026)</th><th>Hacia dónde vamos</th></tr></thead>
+      <tbody>
+        <tr><td>Abandono de checkout</td><td class="basev">86%</td><td class="up">↓ Bajarlo de forma estructural y comprobarlo con tráfico pagado</td></tr>
+        <tr><td>ROAS</td><td class="basev">0.49–0.54x</td><td class="up">↑ Pasar el breakeven de forma sostenida antes de escalar fuerte</td></tr>
+        <tr><td>CTR de anuncios</td><td>3.6–4.2%</td><td class="up">→ Sostener la banda (el creativo ya cumple)</td></tr>
+        <tr><td>Alcance orgánico 30d</td><td class="basev">2,855</td><td class="up">↑ Que la mayoría del alcance salga fuera de la base propia</td></tr>
+        <tr><td>Seguidores @theskinclubmx</td><td>3,105</td><td class="up">↑ Salto medible después de Marian y crecimiento sostenido</td></tr>
+        <tr><td>Engagement de reels</td><td>10–13%</td><td class="up">→ Sostenerlo con más volumen de alcance</td></tr>
+        <tr><td>Historias con los fundadores</td><td class="basev">0 sistemáticas</td><td class="up">↑ 3–5 al día, ≥80% de cumplimiento</td></tr>
+        <tr><td>Señal de compra</td><td class="basev">Insuficiente</td><td class="up">↑ ~50 compras/semana → optimizar por Purchase</td></tr>
+        <tr><td>Leads DM "PREMIO"</td><td class="basev">0</td><td class="up">↑ Base de retargeting propia y creciente</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src"><b>Líneas base:</b> verificadas en la cuenta el 15-jul-2026 (Meta Graph API) y en el diagnóstico de mayo 2026.</p>
+  </div>
+</section>
+
+<!-- RIESGOS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Gestión de riesgos</div><h2>Qué puede salir mal y cómo lo cubrimos</h2></div>
+    <div class="risk madre"><div class="rt">El checkout no queda reparado a tiempo <span class="rflag">RIESGO MADRE</span></div><div class="mit"><b>Impacto:</b> todo el tráfico, el de Marian y el pagado, muere en el mismo 86% de abandono. <b>Cómo lo cubrimos:</b> el fix es criterio de salida de la Fase 0, con compras de prueba obligatorias. Si no está listo el 31-jul, se recorre el calendario. Jamás se lanza sobre checkout roto.</div></div>
+    <div class="risk"><div class="rt">Los fundadores dejan el hábito de historias diarias</div><div class="mit"><b>Impacto:</b> la pauta y la colab rinden la mitad. <b>Cómo lo cubrimos:</b> calendario y banco de ideas desde la Fase 0, check diario de Consultora DV en agosto, y un piso alcanzable de 3 (no 5) historias.</div></div>
+    <div class="risk"><div class="rt">La automatización de DM se satura en el pico de Marian</div><div class="mit"><b>Impacto:</b> se pierden leads y se rompe la promesa del regalo frente a 381K personas. <b>Cómo lo cubrimos:</b> prueba de estrés en la Fase 0, guardia humana en vivo las primeras 48h y respuesta manual de respaldo lista.</div></div>
+    <div class="risk"><div class="rt">Marian mueve fechas o el contenido se sale del guion</div><div class="mit"><b>Impacto:</b> la mecánica pierde su secuencia (captura → DM → código). <b>Cómo lo cubrimos:</b> guion cerrado por contrato con fecha pactada y revisión previa del material.</div></div>
+    <div class="risk"><div class="rt">El inventario del regalo no alcanza ante respuesta masiva</div><div class="mit"><b>Impacto:</b> promesa incumplida frente a audiencia nueva, en el peor momento. <b>Cómo lo cubrimos:</b> stock apartado con un tope definido antes del lanzamiento y un regalo B de valor equivalente.</div></div>
+    <div class="risk"><div class="rt">Escalar el presupuesto demasiado rápido reinicia el aprendizaje</div><div class="mit"><b>Impacto:</b> el ROAS cae justo cuando se invierte más. <b>Cómo lo cubrimos:</b> disciplina de +15–20% cada 3 días, solo sobre ganadoras, sin excepciones por ansiedad.</div></div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="close">
+  <div class="wrap">
+    <div class="eyebrow g">El siguiente paso</div>
+    <h2>Reparar, encender, abrir y escalar. En ese orden.</h2>
+    <p>Cada palanca le da fuerza a la que sigue. El proyecto arranca el 1 de agosto con una sola condición previa que no se negocia: el checkout reparado.</p>
+    <div class="steps">
+      <div class="step a"><div class="sn">1 · Reparar</div><div class="st">Checkout y funnel de DM listos antes del 1 de agosto.</div></div>
+      <div class="step b"><div class="sn">2 · Encender + abrir</div><div class="st">Fundadores con historias diarias y Marian abriendo su audiencia el 1 de agosto.</div></div>
+      <div class="step c"><div class="sn">3 · Escalar</div><div class="st">La pauta amplifica sobre terreno probado, cuando los datos lo pidan.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUENTES -->
+<section class="sources">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:14px"><div class="eyebrow b">Metodología y fuentes</div><h2>Todo lo que se afirma aquí tiene respaldo</h2></div>
+    <ul>
+      <li><b>Datos de la cuenta (en vivo):</b> anuncios y perfil @theskinclubmx vía Meta Graph API, 15-jul-2026 — seguidores, alcance, visitas a perfil, likes/views por reel, gasto de ads.</li>
+      <li><b>Diagnóstico de funnel y checkout:</b> Diagnóstico de cuenta The Skin Club (Parte 1, mayo 2026) — funnel 5,603 clics → 4 compras, 86% de abandono en checkout.</li>
+      <li><b>Audiencia de Marian López:</b> brief de creadora — TikTok 1.3M (8.9M likes), Instagram 381K.</li>
+      <li><b>Presupuesto y fase de aprendizaje:</b> Felipe Vergara · Roiting · AdsVentas (benchmarks ecommerce 2026) · Pigeon Digital y Ryze (regla de 50 conversiones/semana, 2026).</li>
+      <li><b>Términos de la colaboración:</b> acuerdo con Marian — $5,500 (colab + mes 1 de pauta), +$800 por mes extra, colab orgánica permanente.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p><b>The Skin Club</b> · Plan de reactivación (Parte 2) agosto–septiembre 2026 · Preparado por <b>Consultora DV</b></p>
+  <p style="margin-top:5px">Datos verificados en vivo el 15 de julio de 2026 · Documento confidencial</p>
+</footer>
+
+</body>
+</html>
